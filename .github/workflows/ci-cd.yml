@@ -19,7 +19,7 @@ env:
 
 jobs:
   test:
-    name: Test (PHP ${{ env.PHP_VERSION }})
+    name: Test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
