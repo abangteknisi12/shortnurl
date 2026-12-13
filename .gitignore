@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+.env.local
+
+# Composer
+/vendor/
+
+# Runtime & logs
+/storage/logs/*
+!/storage/logs/.gitkeep
+*.log
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
