@@ -12,6 +12,7 @@ config/app.php        Konfigurasi aplikasi
 database/schema.sql   Skema tabel urls & url_clicks
 public/index.php      Front controller + halaman status setup
 deploy/nginx/         Contoh server block Nginx
+deploy/mysql/         Tuning MySQL untuk VPS kecil
 ```
 
 ## Environment
@@ -40,6 +41,16 @@ Buka <http://127.0.0.1:8080> untuk melihat status PHP, ekstensi, dan koneksi MyS
 ln -s /etc/nginx/sites-available/shortnurl /etc/nginx/sites-enabled/shortnurl
 nginx -t
 systemctl reload nginx
+```
+
+## Tuning MySQL (VPS kecil)
+
+Untuk VPS dengan RAM <= 1 GB, `performance_schema` dan X Plugin dimatikan agar
+MySQL lebih hemat memori:
+
+```bash
+cp deploy/mysql/99-shortnurl.cnf /etc/mysql/mysql.conf.d/
+systemctl restart mysql
 ```
 
 ## Keamanan

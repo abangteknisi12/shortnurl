@@ -1,0 +1,15 @@
+# Tuning ringan MySQL untuk VPS kecil (RAM <= 1 GB).
+# Pasang dengan:
+#   cp deploy/mysql/99-shortnurl.cnf /etc/mysql/mysql.conf.d/
+#   systemctl restart mysql
+
+[mysqld]
+# Matikan performance schema & X Plugin yang tidak dipakai aplikasi.
+performance_schema = OFF
+mysqlx = OFF
+
+# Native PHP-FPM memakai sedikit worker; 50 koneksi sudah sangat cukup.
+max_connections = 50
+
+# Dataset URL shortener kecil; 64 MB buffer pool cukup dan hemat RAM.
+innodb_buffer_pool_size = 64M
