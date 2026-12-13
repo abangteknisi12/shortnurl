@@ -10,6 +10,10 @@
 !/storage/logs/.gitkeep
 *.log
 
+# PHPUnit
+/.phpunit.cache/
+.phpunit.result.cache
+
 # Editor / OS
 .idea/
 .vscode/

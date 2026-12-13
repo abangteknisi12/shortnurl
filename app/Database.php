@@ -24,15 +24,8 @@ final class Database
             return self::$connection;
         }
 
-        $dsn = sprintf(
-            'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-            $config['host'],
-            $config['port'],
-            $config['database'],
-        );
-
         try {
-            self::$connection = new PDO($dsn, $config['username'], $config['password'], [
+            self::$connection = new PDO(self::dsn($config), $config['username'], $config['password'], [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
@@ -47,5 +40,20 @@ final class Database
         }
 
         return self::$connection;
+    }
+
+    /**
+     * Build the PDO DSN for MySQL connections.
+     *
+     * @param array{host: string, port: int, database: string, username: string, password: string} $config
+     */
+    public static function dsn(array $config): string
+    {
+        return sprintf(
+            'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+            $config['host'],
+            $config['port'],
+            $config['database'],
+        );
     }
 }
