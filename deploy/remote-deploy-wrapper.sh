@@ -4,7 +4,7 @@
 # Dipanggil oleh sshd lewat forced command pada deploy key GitHub Actions.
 #
 # Hanya perintah berikut yang diterima:
-#   deploy <commit-sha-40-karakter>
+#   deploy <commit-sha>  (SHA-1 40 karakter atau SHA-256 64 karakter)
 #
 # Script ini melakukan fast-forward ke commit target, lalu menjalankan
 # deploy/remote-deploy.sh dari commit tersebut.
@@ -15,7 +15,7 @@ REPO="/root/project/shortnurl"
 LOG="$REPO/storage/logs/deploy.log"
 REQUESTED="${SSH_ORIGINAL_COMMAND:-}"
 
-if [[ ! "$REQUESTED" =~ ^deploy\ ([0-9a-f]{40})$ ]]; then
+if [[ ! "$REQUESTED" =~ ^deploy\ ([0-9a-f]{40}|[0-9a-f]{64})$ ]]; then
     echo "refusing command; expected: deploy <commit-sha>" >&2
     exit 64
 fi
